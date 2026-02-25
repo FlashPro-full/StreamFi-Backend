@@ -11,7 +11,7 @@ export const uploadImageHandler = async (req: Request, res: Response, _next: Nex
         }
 
         const fileUrl = `/uploads/${req.file.filename}`;
-        const fullUrl = process.env.HOST_ADDRESS ? `http://${process.env.HOST_ADDRESS}:${process.env.PORT}${fileUrl}` : fileUrl;
+        const fullUrl = process.env.IMAGE_HOST_ADDRESS ? `${process.env.IMAGE_HOST_ADDRESS}${fileUrl}` : fileUrl;
 
         res.status(200).json({
             result: true,
